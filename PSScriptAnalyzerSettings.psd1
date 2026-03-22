@@ -1,19 +1,23 @@
 @{
-    # Rules to include/exclude or change severity. See PSScriptAnalyzer docs for rule names.
-    Rules = @(
-        @{ Name = 'PSAvoidUsingPlainTextForPassword'; Severity = 'Error' },
-        @{ Name = 'PSUseDeclaredVarsMoreThanAssignments'; Severity = 'Warning' },
-        @{ Name = 'PSAvoidGlobalVars'; Severity = 'Warning' }
-    )
-
+    # Include all rules except those explicitly disabled
     IncludeRules = @(
         'PSAvoidUsingPlainTextForPassword',
         'PSUseDeclaredVarsMoreThanAssignments',
         'PSAvoidGlobalVars'
     )
 
+    # Disable noisy rules for scripting projects
     ExcludeRules = @(
-        # Some rules may be noisy for scripting projects; disable as needed
-        'PSAvoidUsingConvertToSecureStringWithPlainText',
+        'PSAvoidUsingConvertToSecureStringWithPlainText'
     )
+
+    # Define severity levels for specific rules
+    Rules = @{
+        PSAvoidUsingPlainTextForPassword = @{
+            Severity = 'Error'
+        }
+        PSUseDeclaredVarsMoreThanAssignments = @{
+            Severity = 'Warning'
+        }
+    }
 }

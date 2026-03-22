@@ -1,18 +1,27 @@
 using module Pester
 
-Describe 'Windows Auto Updater basic checks' {
-    It 'Main script file exists' {
-        Test-Path "./WindowsAutoUpdater.ps1" | Should -BeTrue
+Describe 'Windows Auto Updater - FullUpdate.ps1' {
+    Context 'Script Validation' {
+        It 'Main script file exists' {
+            Test-Path "./FullUpdate.ps1" | Should -BeTrue
+        }
+        
+        It 'Script contains proper help documentation' {
+            (Get-Help ./FullUpdate.ps1 -ErrorAction SilentlyContinue).Synopsis | Should -Match 'Automated Windows update'
+        }
+        
+        It 'Script has Force parameter' {
+            (Get-Help ./FullUpdate.ps1).Parameters.Parameter.Name | Should -Contain 'Force'
+        }
     }
-
-    It 'Example config exists' {
-        Test-Path "./config/updater-config.example.json" | Should -BeTrue
+    
+    Context 'README Documentation' {
+        It 'README.md exists' {
+            Test-Path "./README.md" | Should -BeTrue
+        }
+        
+        It 'README documents current version' {
+            (Get-Content ./README.md | Select-String 'v1.1' | Measure-Object).Count | Should -BeGreaterThan 0
+        }
     }
-
-    # Placeholder for a simple function smoke test if main script exposes a function
-    # It 'Get-Updates function returns array' {
-    #     . ./WindowsAutoUpdater.ps1
-    #     $res = Get-WAU-Updates -WhatIf
-    #     $res | Should -BeOfType System.Object
-    # }
 }

@@ -141,7 +141,7 @@ try {
 
     # --- Begin Update Process ---
     Write-Host "Starting update process on $Today"
-    $Summary = @()
+    $Summary = @("Script version: $ScriptVersion")
 
 
     # --- Winget Updates ---

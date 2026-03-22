@@ -28,6 +28,7 @@ A modern automation tool with a retro soul — keep your Windows system and apps
 - [Configuration](#configuration)
 - [Scheduling (Task Scheduler)](#scheduling-task-scheduler)
 - [Logging & Troubleshooting](#logging--troubleshooting)
+- [FAQ](#faq)
 - [Branding](#branding)
 - [Contributing](#contributing)
 - [License](#license)
@@ -179,7 +180,9 @@ $StateDir = "C:\Scripts\State"
 $LogDir = "C:\Scripts\Logs"
 ```
 
-To customize these paths, edit `FullUpdate.ps1` and update the variables in the "Logging Setup" section (around line 120).
+To customize these paths, edit `FullUpdate.ps1` and update the variables in the "Logging Setup" section (around line 122).
+
+> **Note**: This version does not use JSON configuration files. The `config/` directory is maintained for reference but is not used by the current script. All configuration is done via script variables.
 
 ### Helper Functions
 
@@ -191,7 +194,7 @@ The script includes two helper functions for consistency and maintainability:
 - Returns `$true` if available, `$false` if missing
 - Used for: PSWindowsUpdate, BurntToast
 
-**`Log-Message`** (line 58)
+**`Log-Message`** (line 59)
 - Unified logging with color-coding and timestamps
 - Parameters:
   - `$Message`: Text to output
