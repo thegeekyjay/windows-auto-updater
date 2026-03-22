@@ -1,3 +1,21 @@
+# Script directories
+C:\Scripts/
 Logs/
 State/
+
+# Log files
+*.log
 *.txt
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PowerShell
+*.xml
